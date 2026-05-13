@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  namespace :api do
+    namespace :v1 do
+      get "widgets/embed"
+      post "widgets/submit"
+      get "widgets/preview"
+    end
+  end
+  get "stripe_webhooks/create"
+  get "billing/checkout_form_access"
+  get "billing/checkout_premium"
+  get "dashboards/show"
   get "home/index"
   resource :session
   resources :passwords, param: :token

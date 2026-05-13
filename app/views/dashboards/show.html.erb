@@ -1,0 +1,29 @@
+<!-- app/views/dashboards/show.html.erb -->
+<% content_for :page_title, "Project Metrics" %>
+<% content_for :navigation do %>
+  <aside class="fixed inset-y-0 left-0 w-64 bg-slate-900 text-white z-20 hidden md:block">
+    <!-- Sidebar navigation links go here -->
+  </aside>
+<% end %>
+
+<!-- Your main dashboard table, metrics, or graphs go here -->
+<div class="max-w-4xl mx-auto py-8">
+  <h1 class="text-3xl font-bold mb-6">BugGuard Dashboard</h1>
+
+  <div class="bg-gray-100 p-4 rounded mb-8">
+      <h2 class="text-lg font-bold">Your Embed Code</h2>
+      <code class="block bg-gray-800 text-white p-4 mt-2 rounded">
+        &lt;div id="bugguard-widget"&gt;&lt;/div&gt;<br>
+        &lt;script src="<%= api_v1_widgets_embed_path(key: Current.user.id) %>" async&gt;&lt;/script&gt;
+      </code>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-4">Recent Submissions</h2>
+    
+    <!-- The Rails Way: Real-time updates via Turbo Streams -->
+    <%= turbo_stream_from [Current.user, :submissions] %>
+    
+    <div id="submissions" class="space-y-4">
+      <%= render @submissions %>
+    </div>
+</div>

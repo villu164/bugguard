@@ -1,0 +1,78 @@
+(function() {
+  const container = document.getElementById('bugguard-widget');
+  if (!container) return;
+
+  // Added a dedicated error message container (bg-err)
+  container.innerHTML = `
+    <form id="bg-form" style="border: 1px solid #e5e7eb; padding: 20px; border-radius: 8px;">
+      <h3>Report Security Vulnerability</h3>
+      <input type="email" id="bg-email" placeholder="Your Email" required style="width: 100%; margin-bottom: 10px;">
+      <input type="text" id="bg-title" placeholder="Vulnerability Title" required style="width: 100%; margin-bottom: 10px;">
+      <textarea id="bg-desc" placeholder="Steps to reproduce..." required style="width: 100%; height: 100px; margin-bottom: 10px;"></textarea>
+      <button type="submit" style="background: #000; color: #fff; padding: 10px;">Submit Report</button>
+      <div id="bg-msg" style="display:none; margin-top: 10px; color: green;"></div>
+      <div id="bg-err" style="display:none; margin-top: 10px; color: red; font-size: 14px;"></div>
+    </form>
+  `;
+
+  const form = document.getElementById('bg-form');
+  const msgDiv = document.getElementById('bg-msg');
+  const errDiv = document.getElementById('bg-err');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Reset notification displays on new submission
+    msgDiv.style.display = 'none';
+    errDiv.style.display = 'none';
+    errDiv.innerHTML = '';
+    
+    fetch('<%= api_v1_widgets_submit_url %>', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        key: '<%= @user.id %>',
+        submission: {
+          reporter_email: document.getElementById('bg-email').value,
+          title: document.getElementById('bg-title').value,
+          description: document.getElementById('bg-desc').value
+        }
+      })
+    })
+    .then(res => {
+      // Parse JSON payload first
+      return res.json().then(data => {
+        // Reject promise if HTTP status is not 2xx
+        if (!res.ok) return Promise.reject(data);
+        return data;
+      });
+    })
+    .then(data => {
+      if (data.success) {
+        form.reset();
+        msgDiv.innerText = data.message;
+        msgDiv.style.display = 'block';
+      }
+    })
+    .catch(errData => {
+      // Handle Rails validation array representation
+      if (errData && errData.errors) {
+        const list = document.createElement('ul');
+        list.style.margin = '5px 0 0 20px';
+        list.style.padding = '0';
+        
+        errData.errors.forEach(err => {
+          const item = document.createElement('li');
+          item.innerText = err;
+          list.appendChild(item);
+        });
+        
+        errDiv.appendChild(document.createTextNode('Please fix the following errors:'));
+        errDiv.appendChild(list);
+      } else {
+        errDiv.innerText = 'An unexpected error occurred. Please try again.';
+      }
+      errDiv.style.display = 'block';
+    });
+  });
+})();

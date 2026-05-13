@@ -11,21 +11,54 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+  <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col structural-wrapper">
+    
+    <% if content_for?(:navigation) %>
+      <!-- Dashboard Layout with Navigation Sidebar/Header -->
+      <%= yield :navigation %>
+      
+      <div class="flex-1 flex flex-col md:pl-64">
+        <!-- Top bar if needed -->
+        <header class="h-16 border-b border-slate-200 bg-white flex items-center px-8 justify-between sticky top-0 z-10">
+          <h1 class="text-xl font-semibold text-slate-800"><%= content_for(:page_title) || "Dashboard" %></h1>
+          <div class="flex items-center gap-4">
+            <!-- User Profile Dropdown Placeholder -->
+            <span class="text-sm font-medium text-slate-600"><%= Current.user.email_address %></span>
+          </div>
+        </header>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">
+          <%= render "layouts/flash" if lookup_context.template_exists?("layouts/_flash") %>
+          <%= yield %>
+        </main>
+      </div>
+
+    <% else %>
+      <!-- Minimalist Clean Layout for Login / Devise views -->
+      <main class="flex-1 flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-100">
+        <div class="sm:mx-auto sm:w-full sm:max-w-md">
+          <h2 class="mt-6 text-center text-3xl font-extrabold tracking-tight text-slate-950">
+            <%= content_for(:auth_title) || "Bugguard" %>
+          </h2>
+        </div>
+
+        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+          <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-200/80">
+            <%= render "layouts/flash" if lookup_context.template_exists?("layouts/_flash") %>
+            <%= yield %>
+          </div>
+        </div>
+      </main>
+    <% end %>
+
   </body>
 </html>
