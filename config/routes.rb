@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # Email preview in development
+  if Rails.env.development?
+    mount LetterOpenerWeb::Engine, at: "/letter_opener"
+  end
+
   namespace :api do
     namespace :v1 do
       get "widgets/embed"
@@ -6,23 +11,20 @@ Rails.application.routes.draw do
       get "widgets/preview"
     end
   end
-  get "stripe_webhooks/create"
-  get "billing/checkout_form_access"
+
+  post "stripe_webhooks/create"
   get "billing/checkout_premium"
+  post "billing/checkout_premium"
+  get "billing/checkout_success"
+  get "billing/checkout_canceled"
+
   get "dashboards/show"
   get "home/index"
   resource :session
   resources :passwords, param: :token
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get "login/:token", to: "sessions#login_with_token", as: :login_with_token
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
   root "home#index"
 end

@@ -1,24 +1,17 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+```sh
+cd kamal-target && docker-compose up --build # this starts the server where kamal deploys the rails app
+kamal setup # assuming you have the credentials nicely setup
+```
 
-Things you may want to cover:
+Example credentials - currently the kamal accessories uses the separate user/password/name and rails itself uses url # TODO: figure out if there is a way to use only url part somehow, maybe some rails helper to split those to kamal secrets... :thinking
+```yaml
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+db:
+  user: bugguard
+  password: super_secure_password_123
+  name: bugguard_production
+  # Make sure they match
+  url: postgres://bugguard:super_secure_password_123@bugguard-db/bugguard_production
+```
