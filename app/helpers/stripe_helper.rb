@@ -1,19 +1,9 @@
 module StripeHelper
   def stripe_configured?
-    begin
-      config = StripeConfig.instance
-      config.price_id.present?
-    rescue => e
-      false
-    end
+    StripeConfig.configured?
   end
 
   def stripe_webhooks_configured?
-    begin
-      config = StripeConfig.instance
-      config.webhook_secret.present?
-    rescue => e
-      false
-    end
+    StripeConfig.webhook_secret.present?
   end
 end

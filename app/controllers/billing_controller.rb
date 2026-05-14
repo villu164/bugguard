@@ -9,14 +9,13 @@ class BillingController < ApplicationController
     email = params[:email]
     return render :checkout_premium, status: :unprocessable_entity if email.blank?
 
-    config = StripeConfig.instance
     session = Stripe::Checkout::Session.create(
       payment_method_types: ["card"],
       mode: "subscription",
       customer_email: email,
       line_items: [
         {
-          price: config.price_id,
+          price: StripeConfig.price_id,
           quantity: 1
         }
       ],

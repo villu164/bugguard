@@ -2,14 +2,7 @@ require "test_helper"
 
 class StripeWebhookLoggingTest < ActionDispatch::IntegrationTest
   setup do
-    StripeConfig.destroy_all
     WebhookLog.destroy_all
-    @stripe_config = StripeConfig.create!(
-      public_key: "pk_test_webhook",
-      secret_key: "sk_test_webhook",
-      price_id: "price_test_webhook",
-      webhook_secret: "whsec_test_webhook"
-    )
   end
 
   test "webhook endpoint logs valid webhook" do
@@ -29,7 +22,8 @@ class StripeWebhookLoggingTest < ActionDispatch::IntegrationTest
     payload = event_payload.to_json
     timestamp = Time.now.to_i
     signed_content = "#{timestamp}.#{payload}"
-    signature = OpenSSL::HMAC.hexdigest("sha256", @stripe_config.webhook_secret, signed_content)
+    webhook_secret = Rails.application.credentials.dig(:stripe, :webhook_secret)
+    signature = OpenSSL::HMAC.hexdigest("sha256", webhook_secret, signed_content)
     sig_header = "t=#{timestamp},v1=#{signature}"
 
     assert_difference "WebhookLog.count" do

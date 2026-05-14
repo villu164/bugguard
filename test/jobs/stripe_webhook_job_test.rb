@@ -4,14 +4,6 @@ class StripeWebhookJobTest < ActiveJob::TestCase
   setup do
     User.destroy_all
     Subscription.destroy_all
-    StripeConfig.destroy_all
-
-    @stripe_config = StripeConfig.create!(
-      public_key: "pk_test",
-      secret_key: "sk_test",
-      price_id: "price_test",
-      webhook_secret: "whsec_test"
-    )
   end
 
   test "checkout.session.completed creates user and subscription" do

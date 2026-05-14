@@ -5,11 +5,7 @@ class StripeWebhooksController < ApplicationController
   def create
     payload = request.body.read
     sig_header = request.headers["Stripe-Signature"]
-
-    # Get webhook secret from ENV, DB, or credentials (priority order)
-    webhook_secret = ENV['STRIPE_WEBHOOK_SECRET'].presence ||
-                     (StripeConfig.first&.webhook_secret rescue nil) ||
-                     Rails.application.credentials.dig(:stripe, :webhook_secret)
+    webhook_secret = StripeConfig.webhook_secret
 
     if webhook_secret.blank?
       Rails.logger.error("Stripe webhook secret not configured")

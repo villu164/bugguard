@@ -2,13 +2,7 @@ require "test_helper"
 
 class StripePaymentFlowTest < ActionDispatch::IntegrationTest
   setup do
-    @stripe_config = StripeConfig.create!(
-      public_key: "pk_test_123",
-      secret_key: "sk_test_123",
-      price_id: "price_test_123",
-      webhook_secret: "whsec_test_123"
-    )
-    Stripe.api_key = "sk_test_123"
+    Stripe.api_key = Rails.application.credentials.dig(:stripe, :secret_key) || "sk_test"
   end
 
   test "widget embed endpoint returns 403 without subscription" do
