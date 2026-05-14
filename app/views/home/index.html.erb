@@ -1,3 +1,56 @@
-<div data-controller="hello">
-  <h1 data-hello-target="output">This placeholder text will be replaced...</h1>
+<div class="bg-gradient-to-b from-blue-50 to-white min-h-screen flex items-center">
+  <main class="mx-auto max-w-md w-full px-4 py-16">
+    <div class="space-y-6">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="font-bold text-4xl text-gray-900">BugGuard</h1>
+        <p class="text-gray-600 mt-2">Secure vulnerability reporting for your website</p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+        <% if alert = flash[:alert] %>
+          <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-lg text-sm"><%= alert %></p>
+        <% end %>
+
+        <% if notice = flash[:notice] %>
+          <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg text-sm"><%= notice %></p>
+        <% end %>
+
+        <h2 class="font-semibold text-xl mb-4">Sign in</h2>
+
+        <%= form_with url: session_url, class: "space-y-4" do |form| %>
+          <div>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+          </div>
+
+          <div>
+            <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+          </div>
+
+          <div class="pt-2">
+            <%= form.submit "Sign in", class: "w-full text-center rounded-lg px-3.5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer transition" %>
+          </div>
+
+          <div class="text-center text-sm text-gray-500">
+            <%= link_to "Forgot password?", new_password_path, class: "text-blue-600 hover:text-blue-700" %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Subscribe CTA -->
+      <% if stripe_configured? %>
+        <div class="bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-6">
+          <h3 class="font-semibold text-gray-900 mb-2">Don't have an account?</h3>
+          <p class="text-sm text-gray-600 mb-4">Get access to your vulnerability reporting widget for just $5/month</p>
+          <%= link_to "Create account & subscribe", billing_checkout_premium_path, class: "block w-full text-center rounded-lg px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold transition" %>
+        </div>
+      <% end %>
+
+      <!-- Features (optional) -->
+      <div class="text-center text-sm text-gray-500 pt-4">
+        <p>Easy setup • Real-time notifications • Secure reporting</p>
+      </div>
+    </div>
+  </main>
 </div>

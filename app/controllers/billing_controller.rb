@@ -2,6 +2,10 @@ class BillingController < ApplicationController
   allow_unauthenticated_access
 
   def checkout_premium
+    # GET request - show the form
+    return if request.get?
+
+    # POST request - process the checkout
     email = params[:email]
     return render :checkout_premium, status: :unprocessable_entity if email.blank?
 

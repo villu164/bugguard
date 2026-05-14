@@ -5,38 +5,49 @@
       <p class="text-gray-600 mt-2">Get access to your vulnerability reporting widget</p>
     </div>
 
-    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-      <div class="flex items-baseline gap-1">
-        <span class="text-5xl font-bold">$5</span>
-        <span class="text-gray-600">/month</span>
+    <% if !stripe_configured? %>
+      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+        <p class="text-yellow-800 text-sm font-medium">⚠️ Payment processing is not yet configured</p>
+        <p class="text-yellow-700 text-sm mt-2">Please contact support to set up your subscription</p>
       </div>
-      <p class="text-gray-600 text-sm mt-4">Unlimited vulnerability reports • Real-time notifications • Priority support</p>
+    <% else %>
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <div class="flex items-baseline gap-1">
+          <span class="text-5xl font-bold">$5</span>
+          <span class="text-gray-600">/month</span>
+        </div>
+        <p class="text-gray-600 text-sm mt-4">Unlimited vulnerability reports • Real-time notifications • Priority support</p>
+      </div>
+
+      <form method="POST" action="/billing/checkout_premium" class="space-y-4">
+        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
+        >
+          Continue to Payment
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-gray-500">
+        By continuing, you agree to our terms of service. Your payment is processed securely by Stripe.
+      </p>
+    <% end %>
+
+    <div class="text-center">
+      <%= link_to "← Back to home", root_path, class: "text-blue-600 hover:text-blue-700 text-sm" %>
     </div>
-
-    <form method="POST" action="/billing/checkout_premium" class="space-y-4">
-      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
-      <div>
-        <label for="email" class="block text-sm font-medium mb-1">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="you@example.com"
-          required
-          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-      </div>
-
-      <button
-        type="submit"
-        class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
-      >
-        Continue to Payment
-      </button>
-    </form>
-
-    <p class="text-center text-xs text-gray-500">
-      By continuing, you agree to our terms of service. Your payment is processed securely by Stripe.
-    </p>
   </div>
 </main>
