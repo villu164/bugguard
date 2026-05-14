@@ -2,6 +2,11 @@ Rails.application.routes.draw do
   # Email preview in development
   if Rails.env.development?
     mount LetterOpenerWeb::Engine, at: "/letter_opener"
+
+    # Dev admin for quick testing
+    post "dev_admin/create_test_user", to: "dev_admin#create_test_user"
+    post "dev_admin/create_test_subscription", to: "dev_admin#create_test_subscription"
+    post "dev_admin/login_as", to: "dev_admin#login_as"
   end
 
   namespace :api do

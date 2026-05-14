@@ -1,0 +1,75 @@
+<% if Rails.env.development? %>
+  <div class="bg-yellow-900 text-yellow-100 px-4 py-2 text-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+      <div class="font-semibold">🔧 Dev Admin</div>
+
+      <div class="flex items-center gap-3 flex-wrap" id="dev-admin-controls">
+        <!-- Emails -->
+        <details class="inline dev-admin-detail">
+          <summary class="cursor-pointer hover:text-yellow-300">📧 Emails</summary>
+          <div class="absolute bg-yellow-900 border border-yellow-700 rounded p-3 mt-2 min-w-96 shadow-lg text-yellow-100">
+            <p class="text-sm mb-2">View all emails sent during development</p>
+            <%= link_to "Open letter_opener →", "/letter_opener", target: "_blank", class: "text-yellow-300 hover:text-yellow-100 font-semibold" %>
+          </div>
+        </details>
+
+        <!-- Stripe Test Data -->
+        <details class="inline dev-admin-detail">
+          <summary class="cursor-pointer hover:text-yellow-300">📊 Stripe Test</summary>
+          <div class="absolute bg-yellow-900 border border-yellow-700 rounded p-3 mt-2 min-w-96 shadow-lg text-yellow-100">
+            <p class="mb-2 font-semibold">Test Card Numbers:</p>
+            <ul class="text-xs space-y-1 font-mono bg-yellow-800 p-2 rounded">
+              <li>✓ <code>4242 4242 4242 4242</code> - Success</li>
+              <li>✗ <code>4000 0000 0000 0002</code> - Declined</li>
+              <li>⚠️ <code>4000 0025 0000 0003</code> - 3D Secure</li>
+            </ul>
+            <p class="mt-2 text-xs">Expiry: any future date | CVC: any 3 digits</p>
+            <p class="mt-2">
+              <%= link_to "Stripe Dashboard →", "https://dashboard.stripe.com/test", target: "_blank", class: "text-yellow-300 hover:text-yellow-100" %>
+            </p>
+          </div>
+        </details>
+
+        <!-- Utils -->
+        <details class="inline dev-admin-detail">
+          <summary class="cursor-pointer hover:text-yellow-300">⚙️ Utils</summary>
+          <div class="absolute bg-yellow-900 border border-yellow-700 rounded p-3 mt-2 min-w-96 shadow-lg text-yellow-100">
+            <div class="space-y-2 text-xs">
+              <div>
+                <span class="font-semibold">Rails env:</span>
+                <code class="bg-yellow-800 px-2 py-1 rounded ml-1"><%= Rails.env %></code>
+              </div>
+              <div>
+                <span class="font-semibold">Logged in as:</span>
+                <code class="bg-yellow-800 px-2 py-1 rounded ml-1"><%= Current.user&.email_address || "None" %></code>
+              </div>
+              <div class="pt-2 border-t border-yellow-700">
+                <p class="font-semibold mb-1">Quick Commands:</p>
+                <code class="block bg-yellow-800 px-2 py-1 rounded text-xs">rails console</code>
+                <code class="block bg-yellow-800 px-2 py-1 rounded text-xs mt-1">stripe listen --forward-to localhost:3000/webhooks/stripe</code>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Make details mutually exclusive (only one open at a time)
+    document.addEventListener('DOMContentLoaded', function() {
+      const details = document.querySelectorAll('.dev-admin-detail');
+      details.forEach(detail => {
+        detail.addEventListener('click', function(e) {
+          if (e.target.tagName === 'SUMMARY') {
+            details.forEach(d => {
+              if (d !== detail && d.open) {
+                d.open = false;
+              }
+            });
+          }
+        });
+      });
+    });
+  </script>
+<% end %>

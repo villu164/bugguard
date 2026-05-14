@@ -20,7 +20,8 @@
   </head>
 
   <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col structural-wrapper">
-    
+    <%= render "shared/dev_admin_bar" %>
+
     <% if content_for?(:navigation) %>
       <!-- Dashboard Layout with Navigation Sidebar/Header -->
       <%= yield :navigation %>
