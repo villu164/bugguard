@@ -12,7 +12,7 @@ Rails.application.routes.draw do
     end
   end
 
-  post "stripe_webhooks/create"
+  post "webhooks/stripe", to: "stripe_webhooks#create"
   get "billing/checkout_premium"
   post "billing/checkout_premium"
   get "billing/checkout_success"

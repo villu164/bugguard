@@ -32,7 +32,26 @@ class Subscription < ApplicationRecord
     subscription
   end
 
-  private
+  def self.create_or_update_from_stripe_subscription(stripe_subscription, user = nil)
+    customer_id = stripe_subscription.customer
+    stripe_subscription_id = stripe_subscription.id
+
+    subscription = find_or_initialize_by(stripe_subscription_id:)
+    subscription.stripe_customer_id = customer_id
+    subscription.status = stripe_status_to_enum(stripe_subscription.status)
+    subscription.current_period_start = Time.at(stripe_subscription.current_period_start)
+    subscription.current_period_end = Time.at(stripe_subscription.current_period_end)
+
+    if subscription.user_id.nil? && user
+      subscription.user_id = user.id
+    elsif subscription.user_id.nil?
+      found_user = User.find_by(stripe_customer_id: customer_id)
+      subscription.user_id = found_user.id if found_user
+    end
+
+    subscription.save!
+    subscription
+  end
 
   def self.stripe_status_to_enum(status)
     case status

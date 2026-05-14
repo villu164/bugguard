@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_14_120433) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_14_172847) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -84,6 +84,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_14_120433) do
     t.string "url"
     t.uuid "user_id", null: false
     t.index ["user_id"], name: "index_webhook_endpoints_on_user_id"
+  end
+
+  create_table "webhook_logs", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "error_message"
+    t.string "event_type", null: false
+    t.json "payload"
+    t.integer "status", default: 0, null: false
+    t.string "stripe_event_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_type"], name: "index_webhook_logs_on_event_type"
+    t.index ["status"], name: "index_webhook_logs_on_status"
+    t.index ["stripe_event_id"], name: "index_webhook_logs_on_stripe_event_id", unique: true
   end
 
   add_foreign_key "login_tokens", "users"
