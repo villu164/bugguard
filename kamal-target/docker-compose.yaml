@@ -1,0 +1,10 @@
+services:
+  server:
+    build: .
+    privileged: true # Strictly required to run Docker-in-Docker
+    ports:
+      - "2222:22"    # Map SSH to port 2222 on your host
+      - "8080:80"    # Map Kamal Proxy (web traffic) to port 8080
+    volumes:
+      # ssh -p 2222 root@127.0.0.1
+      - ~/.ssh/id_rsa.pub:/root/.ssh/authorized_keys:ro

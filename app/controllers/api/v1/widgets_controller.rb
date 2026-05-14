@@ -27,6 +27,6 @@ class Api::V1::WidgetsController < ApplicationController
   end
 
   def submission_params
-    params.require(:submission).permit(:title, :description, :severity, :reporter_email)
+    params.expect(submission: %i[title description severity reporter_email])
   end
 end

@@ -7,7 +7,7 @@ image: bugguard
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - 127.0.0.1
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -91,8 +91,10 @@ builder:
   #   - RAILS_MASTER_KEY
 
 # Use a different ssh user than root
-# ssh:
-#   user: app
+ssh:
+  user: root
+  port: 2222
+  keys_only: true
 
 # Use accessory services (secrets come from .kamal/secrets).
 # accessories:
