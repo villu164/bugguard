@@ -61,11 +61,13 @@ class BillingController < ApplicationController
 
     # Create or update subscription
     if subscription
-      Subscription.create_or_update_from_stripe_event(
-        OpenStruct.new(
-          data: OpenStruct.new(object: subscription)
-        )
-      )
+      Subscription.find_or_create_by!(stripe_subscription_id: subscription.id) do |sub|
+        sub.user = user
+        sub.stripe_customer_id = session.customer
+        sub.status = Subscription.stripe_status_to_enum(subscription.status)
+        sub.current_period_start = Time.at(subscription.current_period_start)
+        sub.current_period_end = Time.at(subscription.current_period_end)
+      end
     end
 
     # Generate login token
