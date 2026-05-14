@@ -14,6 +14,7 @@ class StripeWebhookLoggingTest < ActionDispatch::IntegrationTest
 
   test "webhook endpoint logs valid webhook" do
     event_payload = {
+      id: "evt_test_123",
       type: "checkout.session.completed",
       data: {
         object: {
@@ -40,15 +41,17 @@ class StripeWebhookLoggingTest < ActionDispatch::IntegrationTest
         }
     end
 
+    assert_response :ok
     webhook_log = WebhookLog.last
-    assert_equal "checkout.session.completed", webhook_log.event_type
-    assert_equal "cs_test_123", webhook_log.stripe_event_id
+    assert_equal "checkout.session.completed", webhook_log.event_type, "Error: #{webhook_log.error_message}" if webhook_log.error_message
+    assert_equal "evt_test_123", webhook_log.stripe_event_id
     assert_equal "success", webhook_log.status
     assert webhook_log.payload.present?
   end
 
   test "webhook endpoint logs failed signature verification" do
     event_payload = {
+      id: "evt_test_456",
       type: "checkout.session.completed",
       data: {
         object: {
@@ -79,6 +82,7 @@ class StripeWebhookLoggingTest < ActionDispatch::IntegrationTest
 
   test "webhook logs payload even on signature failure" do
     event_payload = {
+      id: "evt_test_789",
       type: "customer.subscription.updated",
       data: {
         object: {

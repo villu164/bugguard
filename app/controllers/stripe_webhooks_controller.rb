@@ -50,7 +50,7 @@ class StripeWebhooksController < ApplicationController
       event_type: event.type,
       stripe_event_id: event.id,
       status: :success,
-      payload: JSON.parse(payload)
+      payload: payload
     )
 
     # Enqueue background job for webhook processing (survive all errors)

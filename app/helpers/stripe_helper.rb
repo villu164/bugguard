@@ -1,6 +1,5 @@
 module StripeHelper
   def stripe_configured?
-    return false unless StripeConfig.exists?
     begin
       config = StripeConfig.instance
       config.price_id.present?
@@ -10,7 +9,6 @@ module StripeHelper
   end
 
   def stripe_webhooks_configured?
-    return false unless StripeConfig.exists?
     begin
       config = StripeConfig.instance
       config.webhook_secret.present?

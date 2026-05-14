@@ -44,6 +44,7 @@ class StripeWebhookTest < ActionDispatch::IntegrationTest
 
   test "webhook enqueues background job for checkout completed" do
     event_payload = {
+      id: "evt_1_test",
       type: "checkout.session.completed",
       data: {
         object: {
@@ -83,6 +84,7 @@ class StripeWebhookTest < ActionDispatch::IntegrationTest
     )
 
     event_payload = {
+      id: "evt_2_test",
       type: "customer.subscription.updated",
       data: {
         object: {
@@ -114,6 +116,7 @@ class StripeWebhookTest < ActionDispatch::IntegrationTest
   test "webhook survives unexpected errors" do
     # Send invalid event structure
     event_payload = {
+      id: "evt_3_test",
       type: "unknown.event.type",
       data: {
         object: {}

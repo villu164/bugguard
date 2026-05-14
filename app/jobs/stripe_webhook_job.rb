@@ -22,6 +22,7 @@ class StripeWebhookJob < ApplicationJob
     email = event_data["customer_email"]
     subscription_id = event_data["subscription"]
 
+    debugger
     return unless customer_id && email && subscription_id
 
     begin
