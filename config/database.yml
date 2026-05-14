@@ -87,18 +87,19 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: bugguard_production
-    username: bugguard
-    password: <%= ENV["BUGGUARD_DATABASE_PASSWORD"] %>
+    url: <%= Rails.application.credentials.dig(:db, :url) if Rails.application.credentials.dig(:db, :url) %>
   cache:
     <<: *primary_production
-    database: bugguard_production_cache
+    url: <%= URI.parse(Rails.application.credentials.dig(:db, :url)).tap { |u| u.path += '_cache' } if Rails.application.credentials.dig(:db, :url) %>
+    database_tasks: true
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: bugguard_production_queue
+    url: <%= URI.parse(Rails.application.credentials.dig(:db, :url)).tap { |u| u.path += '_queue' } if Rails.application.credentials.dig(:db, :url) %>
+    database_tasks: true
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: bugguard_production_cable
+    url: <%= URI.parse(Rails.application.credentials.dig(:db, :url)).tap { |u| u.path += '_cable' } if Rails.application.credentials.dig(:db, :url) %>
+    database_tasks: true
     migrations_paths: db/cable_migrate
