@@ -19,7 +19,7 @@
         <p class="text-gray-600 text-sm mt-4">Unlimited vulnerability reports • Real-time notifications • Priority support</p>
       </div>
 
-      <form method="POST" action="/billing/checkout_premium" class="space-y-4">
+      <form method="POST" action="/billing/checkout_premium" class="space-y-4" data-turbo="false">
         <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
         <div>
           <label for="email" class="block text-sm font-medium mb-1">Email Address</label>
