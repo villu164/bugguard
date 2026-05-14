@@ -78,7 +78,7 @@ asset_path: /rails/public/assets
 
 # Configure the image builder.
 builder:
-  arch: amd64
+  arch: arm64
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
   # remote: ssh://docker@docker-builder-server
@@ -119,3 +119,18 @@ ssh:
 #     port: 6379
 #     directories:
 #       - data:/data
+
+accessories:
+  db:
+    image: postgres:16
+    host: 127.0.0.1
+    port: 5432
+    # The accessory pulls its initialization config from our dynamic secrets
+    env:
+      secret:
+        - POSTGRES_USER
+        - POSTGRES_PASSWORD
+        - POSTGRES_DB
+    volumes:
+      # Uses a named volume inside the target server to persist DB data
+      - kamal-deploy-postgres-data:/var/lib/postgresql/data
