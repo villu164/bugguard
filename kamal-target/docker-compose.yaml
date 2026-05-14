@@ -4,7 +4,12 @@ services:
     privileged: true # Strictly required to run Docker-in-Docker
     ports:
       - "2222:22"    # Map SSH to port 2222 on your host
-      - "8080:80"    # Map Kamal Proxy (web traffic) to port 8080
+      - "8888:80"    # Map Kamal Proxy (web traffic) to port 8888
+      - "5433:5432"    # Expose postgres
     volumes:
       # ssh -p 2222 root@127.0.0.1
       - ~/.ssh/id_rsa.pub:/root/.ssh/authorized_keys:ro
+      - buggard-kamal-docker-data:/var/lib/docker
+
+volumes:
+  buggard-kamal-docker-data:
