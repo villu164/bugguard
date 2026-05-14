@@ -27,6 +27,7 @@ class StripeWebhookJob < ApplicationJob
     begin
       # Find or create user
       user = User.find_by(stripe_customer_id: customer_id)
+      user_is_new = user.nil?
 
       unless user
         user = User.create!(
@@ -46,9 +47,11 @@ class StripeWebhookJob < ApplicationJob
         subscription.current_period_end = 1.month.from_now
       end
 
-      # Generate login token and send email
-      token = LoginToken.generate_for_user(user)
-      UserMailer.login_link(user, token).deliver_later
+      # Generate login token and send email (only for new users)
+      if user_is_new
+        token = LoginToken.generate_for_user(user)
+        UserMailer.login_link(user, token).deliver_now
+      end
     rescue => e
       Rails.logger.error("Failed to handle checkout completion: #{e.message}")
       raise

@@ -43,7 +43,7 @@ class StripeWebhookJobTest < ActiveJob::TestCase
       "subscription" => "sub_test_789"
     }
 
-    assert_enqueued_with(job: ActionMailer::MailDeliveryJob) do
+    assert_difference "ActionMailer::Base.deliveries.size" do
       StripeWebhookJob.perform_now(event_type, event_data)
     end
 

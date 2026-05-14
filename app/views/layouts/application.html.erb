@@ -30,8 +30,8 @@
         <header class="h-16 border-b border-slate-200 bg-white flex items-center px-8 justify-between sticky top-0 z-10">
           <h1 class="text-xl font-semibold text-slate-800"><%= content_for(:page_title) || "Dashboard" %></h1>
           <div class="flex items-center gap-4">
-            <!-- User Profile Dropdown Placeholder -->
             <span class="text-sm font-medium text-slate-600"><%= Current.user.email_address %></span>
+            <%= button_to "Log out", session_path, method: :delete, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
           </div>
         </header>
 
