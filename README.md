@@ -1,3 +1,16 @@
+> CAVEAT!!! - Mostly vibe coded and rough on the edges
+I tested out, how feasible it is to use claude code to write rails. I started the first commands from gemini and gemini looked a bit lost (I think the blog posts were not up to date yet). Rails is still rails, and it now is shipped with more features and more goodies to get quickly off the ground. Deploy part via docker is also cool and I tried out deploying to local docker instance.
+Regardless, I'm pretty happy with the results.
+
+Self goals I set to myself with this project.
+* Ruby on Rails 8.1
+* Encrypted database fields
+* Stripe integration and local callbacks
+* Deployment flow
+* Vibe coding with claude-code
+
+Back to what claude thinks this project is about
+
 # BugGuard
 
 A vulnerability reporting platform with an embedded widget that allows external websites to collect security reports. Users subscribe to premium features via Stripe to access the widget.
