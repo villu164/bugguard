@@ -65,7 +65,7 @@ group :development do
   gem "web-console"
 
   # Email sandbox for development [https://github.com/ryanb/letter_opener]
-  gem "letter_opener_web", "~> 2.0"
+  gem "letter_opener_web", "~> 3.0"
 end
 
 group :test do
