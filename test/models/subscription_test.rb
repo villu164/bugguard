@@ -26,7 +26,7 @@ class SubscriptionTest < ActiveSupport::TestCase
       status: :active
     )
 
-    assert_equal [active_sub], Subscription.active
+    assert_equal [ active_sub ], Subscription.active
   end
 
   test "subscription active? method works" do
@@ -71,7 +71,7 @@ class SubscriptionTest < ActiveSupport::TestCase
       status: :past_due
     )
 
-    assert_equal [past_due_sub], Subscription.past_due
+    assert_equal [ past_due_sub ], Subscription.past_due
     assert_not past_due_sub.active?
   end
 end

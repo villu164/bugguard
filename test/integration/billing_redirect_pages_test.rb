@@ -1,6 +1,10 @@
 require "test_helper"
 
 class BillingRedirectPagesTest < ActionDispatch::IntegrationTest
+  setup do
+    stub_stripe_checkout_session_retrieve(session_id: "cs_valid_123", email: "test@example.com")
+  end
+
   test "checkout_success with no session_id redirects to home" do
     get billing_checkout_success_path
     assert_response :redirect
@@ -8,6 +12,9 @@ class BillingRedirectPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "checkout_success with invalid session_id redirects to home on Stripe error" do
+    stub_request(:get, "https://api.stripe.com/v1/checkout/sessions/cs_invalid_123").
+      to_return(status: 400, body: { error: { message: "Not found" } }.to_json)
+
     get billing_checkout_success_path(session_id: "cs_invalid_123")
     assert_response :redirect
     assert response.location.include?("/")

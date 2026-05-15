@@ -1,6 +1,9 @@
 require "test_helper"
 
 class StripeCheckoutFlowTest < ActionDispatch::IntegrationTest
+  setup do
+    stub_stripe_checkout_session_create(email: "test@example.com", session_id: "cs_test_123")
+  end
 
   test "checkout_premium creates Stripe session and redirects" do
     # GET the form

@@ -10,7 +10,7 @@ class BillingController < ApplicationController
     return render :checkout_premium, status: :unprocessable_entity if email.blank?
 
     session = Stripe::Checkout::Session.create(
-      payment_method_types: ["card"],
+      payment_method_types: [ "card" ],
       mode: "subscription",
       customer_email: email,
       line_items: [

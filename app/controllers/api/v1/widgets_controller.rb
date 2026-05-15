@@ -29,7 +29,7 @@ class Api::V1::WidgetsController < ApplicationController
 
   def check_subscription
     unless @user.has_active_subscription?
-      return render json: {
+      render json: {
         error: "Subscription required",
         message: "This widget requires an active subscription. Please upgrade to continue.",
         checkout_url: "#{root_url}billing/checkout_premium"

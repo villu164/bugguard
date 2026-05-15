@@ -4,6 +4,8 @@ class BillingCheckoutEmailTest < ActionDispatch::IntegrationTest
   setup do
     User.destroy_all
     ActionMailer::Base.deliveries.clear
+    stub_stripe_checkout_session_retrieve(session_id: "cs_existing_1", email: "existing@example.com")
+    stub_stripe_checkout_session_retrieve(session_id: "cs_existing_2", email: "existing@example.com")
   end
 
   test "checkout_success sends email only once via webhook, not from controller" do
@@ -48,10 +50,10 @@ class BillingCheckoutEmailTest < ActionDispatch::IntegrationTest
 
     # Visit checkout_success multiple times
     get billing_checkout_success_path(session_id: "cs_existing_1")
-    assert_response :redirect
+    assert_response :success
 
     get billing_checkout_success_path(session_id: "cs_existing_2")
-    assert_response :redirect
+    assert_response :success
 
     # No emails should be sent from controller
     assert_equal 0, ActionMailer::Base.deliveries.count

@@ -2,7 +2,7 @@ Stripe.api_version = "2023-10-16"
 
 # Load Stripe config with priority: ENV > DB > credentials
 begin
-  secret_key = ENV['STRIPE_SECRET_KEY'].presence
+  secret_key = ENV["STRIPE_SECRET_KEY"].presence
 
   unless secret_key
     if defined?(StripeConfig)
