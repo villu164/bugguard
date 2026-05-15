@@ -2,8 +2,8 @@ class BillingController < ApplicationController
   allow_unauthenticated_access
 
   def checkout_premium
-    # GET request - show the form
-    return if request.get?
+    # GET/HEAD request - show the form
+    return if request.get? || request.head?
 
     # POST request - process the checkout
     email = params[:email]
