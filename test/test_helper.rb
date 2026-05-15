@@ -3,6 +3,8 @@ require_relative "../config/environment"
 require "rails/test_help"
 require_relative "test_helpers/session_test_helper"
 
+raise "Test credentials not loaded: test_credentials != true. Ensure config/credentials/test.key exists and RAILS_MASTER_KEY is set in CI." unless Rails.application.credentials.test_credentials == true
+
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers
